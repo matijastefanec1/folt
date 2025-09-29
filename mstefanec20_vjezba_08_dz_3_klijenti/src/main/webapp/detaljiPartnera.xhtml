@@ -1,0 +1,22 @@
+<ui:composition template="predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+  <ui:define name="title">Detalji partnera</ui:define>
+  <ui:define name="content">
+    <f:metadata>
+      <f:viewParam name="partnerId" value="#{detaljiPartneraBean.partnerId}" required="true"/>
+      <f:event listener="#{detaljiPartneraBean.ucitajDetalje}" type="preRenderView"/>
+    </f:metadata>
+
+    <h2>Detalji partnera</h2>
+    <h:panelGrid columns="2" styleClass="detail-grid" columnClasses="label,value">
+      <h:outputText value="ID:"/><h:outputText value="#{detaljiPartneraBean.odabrani.id}"/>
+      <h:outputText value="Naziv:"/><h:outputText value="#{detaljiPartneraBean.odabrani.naziv}"/>
+      <h:outputText value="Vrsta kuhinje:"/><h:outputText value="#{detaljiPartneraBean.odabrani.vrstakuhinje}"/>
+      <h:outputText value="Adresa:"/><h:outputText value="#{detaljiPartneraBean.odabrani.adresa}"/>
+      <h:outputText value="Port:"/><h:outputText value="#{detaljiPartneraBean.odabrani.mreznavrata}"/>
+    </h:panelGrid>
+  </ui:define>
+</ui:composition>

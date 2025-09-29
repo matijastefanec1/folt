@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="jakarta.faces.facelets">
+  <h:head>
+    <h:outputStylesheet library="css" name="default.css" />
+    <h:outputStylesheet library="css" name="cssLayout.css" />
+    <title><ui:insert name="title"/></title>
+  </h:head>
+  <h:body>
+    <div id="top" class="top">
+      <div>
+        <p>
+          Sveučilište u Zagrebu<br/>
+          Fakultet organizacije i informatike<br/>
+          Napredne web tehnologije i servisi<br/>
+          Autor: Matija Štefanec
+        </p>
+      </div>
+      <ui:insert name="top">
+        <h:panelGroup id="prijavljlenKorisnik"
+                      rendered="#{prijavaKorisnika.prijavljen}">
+          <h:outputText value="Prijavljen korisnik: "/>
+          <h:outputText style="color: yellow"
+                        value="#{prijavaKorisnika.ime} #{prijavaKorisnika.prezime}"/>
+          <h:form>
+            <h:link outcome="/privatno/odjavaKorisnika.xhtml"
+                    value="Odjava korisnika"/>
+          </h:form>
+          <br/>
+          <ui:fragment rendered="#{prijavaKorisnika.partnerOdabran}">
+            <h:outputText value="Odabrani restoran/partner "/>
+            <h:outputText style="color: yellow"
+                          value="#{prijavaKorisnika.odabraniPartner.naziv()} - #{prijavaKorisnika.odabraniPartner.vrstaKuhinje()}"/>
+          </ui:fragment>
+        </h:panelGroup>
+      </ui:insert>
+    </div>
+    <div id="nav" class="nav">
+  <ul>
+    <li>
+      <a href="#{facesContext.externalContext.requestContextPath}/mvc/tvrtka/pocetak">
+        Početak Tvrtka
+      </a>
+    </li>
+    <li>
+      <h:link outcome="/index.xhtml" value="Početak Partner"/>
+    </li>
+    <li>
+      <h:link outcome="/status.xhtml" value="Status poslužitelja"/>
+    </li>
+    <li>
+    <h:link outcome="/partneri.xhtml" value="Popis partnera" />
+  </li>
+  <li>
+    <h:link outcome="/noviKorisnik.xhtml" value="Novi korisnik" />
+  </li>
+    <li>
+      <h:link outcome="/privatno/odabirPartnera.xhtml" value="Odabir partnera"/>
+      </li>
+      <li><h:link outcome="/privatno/jelovnik.xhtml" value="Jelovnik"/></li>
+      <ui:fragment rendered="#{prijavaKorisnika.partnerOdabran}">
+    <li><h:link outcome="/privatno/kartapica.xhtml" value="Karta pića"/></li>
+</ui:fragment>
+      <ui:fragment rendered="#{prijavaKorisnika.partnerOdabran}">
+  <li><h:link outcome="/privatno/narudzba.xhtml" value="Narudžba"/></li>  
+</ui:fragment>
+  <li><h:link outcome="/admin/adminSpava.xhtml" value="Pauza (spava)"/></li>
+<li><h:link outcome="/admin/korisnici.xhtml" value="Korisnici"/></li>
+<li><h:link outcome="/admin/korisniciRest.xhtml" value="Korisnici (REST)"/></li>
+<li><h:link outcome="/admin/obracuni.xhtml" value="Obracuni"/></li>
+<li><h:link outcome="/admin/zapisi.xhtml" value="Zapisi"/></li>
+
+
+      
+  </ul>
+  <ui:insert name="nav" />
+</div>
+
+    <div id="content" class="center_content">
+      <ui:insert name="content">Content</ui:insert>
+    </div>
+  </h:body>
+</html>

@@ -1,0 +1,38 @@
+<ui:composition 
+    template="/predlozak.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+  <ui:define name="title">Pregled jelovnika</ui:define>
+
+  <ui:define name="content">
+    <h2>Jelovnik partnera</h2>
+
+    <h:panelGroup rendered="#{not empty jelovnikBean.jelovnik}">
+      <h:dataTable value="#{jelovnikBean.jelovnik}" var="j" border="1" 
+                   styleClass="table" headerClass="table-header" rowClasses="odd,even">
+        <h:column>
+          <f:facet name="header">ID</f:facet>
+          #{j.id()}
+        </h:column>
+        <h:column>
+          <f:facet name="header">Naziv</f:facet>
+          #{j.naziv()}
+        </h:column>
+        <h:column>
+          <f:facet name="header">Cijena</f:facet>
+          #{j.cijena()}
+        </h:column>
+      </h:dataTable>
+    </h:panelGroup>
+
+    <h:panelGroup rendered="#{empty jelovnikBean.jelovnik}">
+      <h:outputText value="Nema stavki u jelovniku ili se dogodila greška." 
+                    style="color:gray;font-style:italic"/>
+    </h:panelGroup>
+  </ui:define>
+
+  <ui:define name="nav"/>
+</ui:composition>

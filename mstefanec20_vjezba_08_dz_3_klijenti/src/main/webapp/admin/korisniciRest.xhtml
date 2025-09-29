@@ -1,0 +1,31 @@
+<ui:composition template="/predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+  <ui:define name="title">Korisnici (REST)</ui:define>
+
+  <ui:define name="content">
+    <h2>Korisnici – pregled (REST)</h2>
+
+    <h:form>
+      Prezime počinje:
+      <h:inputText value="#{korisniciRestBean.prezime}" />
+      Ime počinje:
+      <h:inputText value="#{korisniciRestBean.ime}" />
+      <h:commandButton value="Traži" action="#{korisniciRestBean.pretrazi}"/>
+    </h:form>
+
+    <h:dataTable value="#{korisniciRestBean.lista}" var="k" styleClass="mt-3">
+      <h:column>
+        <f:facet name="header">Korisničko ime</f:facet>
+        <h:link outcome="detaljiKorisnikaRest.xhtml">
+          <f:param name="id" value="#{k.korisnik()}" />
+          #{k.korisnik()}
+        </h:link>
+      </h:column>
+      <h:column><f:facet name="header">Prezime</f:facet>#{k.prezime()}</h:column>
+      <h:column><f:facet name="header">Ime</f:facet>#{k.ime()}</h:column>
+    </h:dataTable>
+  </ui:define>
+</ui:composition>

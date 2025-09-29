@@ -1,0 +1,62 @@
+<ui:composition template="/predlozak.xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+  <ui:define name="title">Rad korisnika – pregled</ui:define>
+  <ui:define name="nav"/>
+
+  <ui:define name="content">
+
+    <h2>Rad korisnika</h2>
+
+    <h:form id="frm">
+
+      <h:panelGrid columns="6" columnClasses="col1,col2,col1,col2,col1,col2"
+                   styleClass="mb-3">
+
+        <h:outputLabel value="Korisnik:" for="kor"/>
+        <h:selectOneMenu id="kor" value="#{adminZapisiBean.odabraniKorisnik}">
+          <f:selectItems value="#{adminZapisiBean.sviKorisnici}"
+                         var="k" itemValue="#{k}" itemLabel="#{k}"/>
+        </h:selectOneMenu>
+
+        <h:outputLabel value="Od datuma:" for="od"/>
+        <h:inputText id="od" value="#{adminZapisiBean.datumOd}">
+          <f:convertDateTime pattern="yyyy-MM-dd"/>
+        </h:inputText>
+
+        <h:outputLabel value="Do datuma:" for="do"/>
+        <h:inputText id="do" value="#{adminZapisiBean.datumDo}">
+          <f:convertDateTime pattern="yyyy-MM-dd"/>
+        </h:inputText>
+
+      </h:panelGrid>
+
+      <h:commandButton value="Traži"
+                       action="#{adminZapisiBean.pretrazi}"
+                       styleClass="mb-3"/>
+
+    </h:form>
+
+    <h:panelGroup rendered="#{empty adminZapisiBean.rezultat}">
+      <h:outputText value="Nema podataka za zadane kriterije."/>
+    </h:panelGroup>
+
+    <h:dataTable value="#{adminZapisiBean.rezultat}"
+                 var="z" rendered="#{not empty adminZapisiBean.rezultat}"
+                 styleClass="table">
+
+      <h:column><f:facet name="header">Vrijeme</f:facet>
+        <h:outputText value="#{z.vrijeme}">
+          <f:convertDateTime type="both" pattern="yyyy-MM-dd HH:mm:ss"/>
+        </h:outputText>
+      </h:column>
+
+      <h:column><f:facet name="header">IP adresa</f:facet>#{z.ipadresaracunala}</h:column>
+      <h:column><f:facet name="header">Računalo</f:facet>#{z.adresaracunala}</h:column>
+      <h:column><f:facet name="header">Opis rada</f:facet>#{z.opisrada}</h:column>
+    </h:dataTable>
+
+  </ui:define>
+</ui:composition>

@@ -1,0 +1,33 @@
+<ui:composition template="predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+    <ui:define name="title">Detalji partnera</ui:define>
+
+    <ui:define name="content">
+        <h2>Detalji partnera</h2>
+        <h:panelGroup rendered="#{empty partnerBean.partner}">
+            <h:outputText value="Partner nije pronađen."/>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{not empty partnerBean.partner}">
+            <table>
+                <tr><th>ID:</th><td>#{partnerBean.partner.id()}</td></tr>
+                <tr><th>Naziv:</th><td>#{partnerBean.partner.naziv()}</td></tr>
+                <tr><th>Vrsta kuhinje:</th><td>#{partnerBean.partner.vrstaKuhinje()}</td></tr>
+                <tr><th>Adresa:</th><td>#{partnerBean.partner.adresa()}</td></tr>
+                <tr><th>GPS:</th>
+                    <td>#{partnerBean.partner.gpsSirina()},
+                        #{partnerBean.partner.gpsDuzina()}</td></tr>
+                <tr><th>Mrežna vrata:</th>
+                    <td>#{partnerBean.partner.mreznaVrata()} /
+                        #{partnerBean.partner.mreznaVrataKraj()}</td></tr>
+            </table>
+            <br/>
+            <h:link outcome="partneri.xhtml" value="&laquo; Natrag na popis"/>
+        </h:panelGroup>
+    </ui:define>
+
+    <ui:define name="nav"/>
+</ui:composition>

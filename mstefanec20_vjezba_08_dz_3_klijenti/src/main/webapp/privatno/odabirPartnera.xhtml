@@ -1,0 +1,34 @@
+<ui:composition template="/predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+  <ui:define name="title">Odabir partnera/restorana</ui:define>
+  <ui:define name="content">
+    <h2>Odabir partnera</h2>
+
+    <h:panelGroup rendered="#{odabirPartnera.blokirano}">
+      <h:outputText value="#{odabirPartnera.poruka}"
+                    style="color:red;font-weight:bold"/>
+    </h:panelGroup>
+
+    <h:panelGroup rendered="#{not odabirPartnera.blokirano}">
+      <h:form>
+        <h:outputLabel for="partner" value="Partner:"/>
+        <h:selectOneMenu id="partner"
+                         value="#{odabirPartnera.partner}"
+                         converter="partnerConverter">
+          <f:selectItem itemValue="#{null}" itemLabel="-- odaberi --" />
+
+          <f:selectItems value="#{odabirPartnera.partneri}"
+                         var="p"
+                         itemValue="#{p}"
+                         itemLabel="#{p.naziv()} (#{p.vrstaKuhinje()})" />
+        </h:selectOneMenu>
+
+        <h:commandButton value="Odaberi partnera"
+                         action="#{odabirPartnera.odaberiPartnera}"/>
+      </h:form>
+    </h:panelGroup>
+  </ui:define>
+</ui:composition>

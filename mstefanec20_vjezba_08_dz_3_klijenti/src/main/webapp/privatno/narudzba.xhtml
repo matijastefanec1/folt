@@ -1,0 +1,104 @@
+<ui:composition template="/predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+  <ui:define name="title">Nova narudžba</ui:define>
+  <ui:define name="nav"/>
+
+  <ui:define name="content">
+    <h2>Nova narudžba</h2>
+
+    <h:panelGrid columns="1" styleClass="card" columnClasses="p-3">
+
+      <h:form id="frmAkcije">
+        <h:panelGroup layout="block" styleClass="mb-3">
+          <h:commandButton value="Pokreni narudžbu"
+                           action="#{narudzbaBean.novaNarudzba}"
+                           rendered="#{!narudzbaBean.aktivna}"/>
+
+          <h:commandButton value="Plati račun"
+                           action="#{narudzbaBean.platiRacun}"
+                           rendered="#{narudzbaBean.aktivna}"
+                           styleClass="ml-2"/>
+        </h:panelGroup>
+      </h:form>
+
+      <h:panelGroup rendered="#{narudzbaBean.aktivna}" styleClass="mb-3">
+        <h:form id="frmJela">
+          <h:panelGrid columns="3" columnClasses="col1,col2,col3">
+            <h:selectOneMenu value="#{narudzbaBean.odabranoJeloId}">
+              <f:selectItem itemLabel="-- odaberi jelo --" itemValue=""/>
+              <f:selectItems value="#{jelovnikBean.jelovnik}" var="j"
+                             itemValue="#{j.id()}"
+                             itemLabel="#{j.naziv()} (#{j.cijena()} €)"/>
+            </h:selectOneMenu>
+
+            <h:inputText value="#{narudzbaBean.kolicinaJelo}" maxlength="3" style="width:60px">
+              <f:validateLongRange minimum="1" maximum="100"/>
+            </h:inputText>
+
+            <h:commandButton value="Dodaj jelo"
+                             action="#{narudzbaBean.dodajJelo}"/>
+          </h:panelGrid>
+        </h:form>
+      </h:panelGroup>
+
+      <h:panelGroup rendered="#{narudzbaBean.aktivna}">
+        <h:form id="frmPica">
+          <h:panelGrid columns="3" columnClasses="col1,col2,col3">
+            <h:selectOneMenu value="#{narudzbaBean.odabranoPiceId}">
+              <f:selectItem itemLabel="-- odaberi piće --" itemValue=""/>
+              <f:selectItems value="#{kartaPicaBean.pica}" var="p"
+                             itemValue="#{p.id()}"
+                             itemLabel="#{p.naziv()} (#{p.kolicina()} l – #{p.cijena()} €)"/>
+            </h:selectOneMenu>
+
+            <h:inputText value="#{narudzbaBean.kolicinaPice}" maxlength="3" style="width:60px">
+              <f:validateLongRange minimum="1" maximum="100"/>
+            </h:inputText>
+
+            <h:commandButton value="Dodaj piće"
+                             action="#{narudzbaBean.dodajPice}"/>
+          </h:panelGrid>
+        </h:form>
+      </h:panelGroup>
+
+      <h:outputText value="#{narudzbaBean.poruka}"
+                    rendered="#{not empty narudzbaBean.poruka}"
+                    style="color:green;font-weight:bold"/>
+    </h:panelGrid>
+
+    <h:panelGrid columns="2" columnClasses="left,right" styleClass="mt-4"
+                 rendered="#{narudzbaBean.aktivna}">
+
+      <h:panelGroup>
+        <h3>Jela</h3>
+        <h:dataTable value="#{narudzbaBean.jela.entrySet().toArray()}" var="e">
+          <h:column><f:facet name="header">Naziv</f:facet>#{e.key.naziv()}</h:column>
+          <h:column><f:facet name="header">Količina</f:facet>#{e.value}</h:column>
+          <h:column><f:facet name="header">Cijena (€)</f:facet>#{e.key.cijena()}</h:column>
+          <h:column><f:facet name="header">Iznos (€)</f:facet>#{e.key.cijena() * e.value}</h:column>
+        </h:dataTable>
+        <h:outputText value="Ukupno jela: #{narudzbaBean.ukupnoJela}" style="font-weight:bold"/>
+      </h:panelGroup>
+
+      <h:panelGroup>
+        <h3>Pića</h3>
+        <h:dataTable value="#{narudzbaBean.pica.entrySet().toArray()}" var="e">
+          <h:column><f:facet name="header">Naziv</f:facet>#{e.key.naziv()}</h:column>
+          <h:column><f:facet name="header">Količina</f:facet>#{e.value}</h:column>
+          <h:column><f:facet name="header">Cijena (€)</f:facet>#{e.key.cijena()}</h:column>
+          <h:column><f:facet name="header">Iznos (€)</f:facet>#{e.key.cijena() * e.value}</h:column>
+        </h:dataTable>
+        <h:outputText value="Ukupno pića: #{narudzbaBean.ukupnoPica}" style="font-weight:bold"/>
+      </h:panelGroup>
+    </h:panelGrid>
+
+    <h:panelGroup rendered="#{narudzbaBean.aktivna}">
+      <h:outputText value="Ukupno za platiti: #{narudzbaBean.ukupno}"
+                    style="font-size:large;font-weight:bold"/>
+    </h:panelGroup>
+
+  </ui:define>
+</ui:composition>

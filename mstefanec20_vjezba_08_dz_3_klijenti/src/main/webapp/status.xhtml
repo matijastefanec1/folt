@@ -1,0 +1,31 @@
+<ui:composition template="predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+    <ui:define name="title">Provjera rada poslužitelja</ui:define>
+
+    <ui:define name="content">
+        <h2>Provjera rada poslužitelja</h2>
+
+        <h:panelGroup rendered="#{not empty provjeraBean and provjeraBean.ucitano}">
+            <h:panelGroup rendered="#{provjeraBean.radi}">
+                <h:outputText value="Poslužitelj RADI" style="color:green;font-weight:bold"/>
+            </h:panelGroup>
+            <h:panelGroup rendered="#{not provjeraBean.radi}">
+                <h:outputText value="Poslužitelj NE RADI" style="color:red;font-weight:bold"/>
+            </h:panelGroup>
+            <br/>
+            <h:form>
+                <h:commandButton value="Provjeri ponovno"
+                                 action="#{provjeraBean.provjeri}"/>
+            </h:form>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{empty provjeraBean}">
+            <h:outputText value="Greška prilikom dohvaćanja statusa poslužitelja." style="color:red;font-weight:bold"/>
+        </h:panelGroup>
+    </ui:define>
+
+    <ui:define name="nav"/>
+</ui:composition>

@@ -1,0 +1,31 @@
+<ui:composition template="predlozak.xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core">
+
+  <ui:define name="title">Popis partnera</ui:define>
+  <ui:define name="content">
+    <h2>Popis partnera</h2>
+    <h:dataTable value="#{partneriJPABean.partneri}" var="p"
+             styleClass="data-table" rowClasses="odd,even" headerClass="hdr">
+
+  <h:column><f:facet name="header">ID</f:facet>#{p.id}</h:column>
+
+  <h:column>
+    <f:facet name="header">Naziv</f:facet>
+    <h:link value="#{p.naziv}" outcome="detaljiPartnera.xhtml?faces-redirect=true">
+      <f:param name="partnerId" value="#{p.id}"/>
+    </h:link>
+  </h:column>
+
+  <h:column><f:facet name="header">Vrsta kuhinje</f:facet>#{p.vrstakuhinje}</h:column>
+  <h:column><f:facet name="header">Adresa</f:facet>#{p.adresa}</h:column>
+  <h:column><f:facet name="header">GPS</f:facet>#{p.gpssirina}, #{p.gpsduzina}</h:column>
+  <h:column><f:facet name="header">Port</f:facet>#{p.mreznavrata}</h:column>
+  <h:column><f:facet name="header">Sig. kod</f:facet>#{p.sigurnosnikod}</h:column>
+
+</h:dataTable>
+
+  </ui:define>
+  <ui:define name="nav"/>
+</ui:composition>

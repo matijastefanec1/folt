@@ -1,0 +1,59 @@
+<ui:composition template="/predlozak.xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core">
+
+  <ui:define name="title">Obračuni po partneru i razdoblju</ui:define>
+
+  <ui:define name="content">
+    <h2>Obračuni po partneru i razdoblju</h2>
+
+    <h:form>
+      <h:panelGrid columns="4" columnClasses="col1,col2,col3,col4"
+                   styleClass="mb-3">
+
+        <h:outputText value="Partner:"/>
+        <h:selectOneMenu value="#{obracuniBean.odabraniPartnerId}">
+          <f:selectItems value="#{obracuniBean.partneri}" var="p"
+                         itemValue="#{p.id}" itemLabel="#{p.naziv}"/>
+        </h:selectOneMenu>
+
+        <h:outputText value="Od datuma:" style="padding-left:1rem"/>
+        <h:inputText value="#{obracuniBean.datumOd}">
+          <f:convertDateTime pattern="yyyy-MM-dd"/>
+        </h:inputText>
+
+        <h:outputText value="Do datuma:"/>
+        <h:inputText value="#{obracuniBean.datumDo}">
+          <f:convertDateTime pattern="yyyy-MM-dd"/>
+        </h:inputText>
+
+        <h:outputText/>
+        <h:commandButton value="Traži"
+                         action="#{obracuniBean.pretrazi}"/>
+      </h:panelGrid>
+    </h:form>
+
+    <h:dataTable value="#{obracuniBean.listaObracuna}" var="o"
+                 rendered="#{not empty obracuniBean.listaObracuna}"
+                 styleClass="tabla">
+
+      <h:column><f:facet name="header">Vrijeme</f:facet>
+        <h:outputText value="#{o.vrijeme}"><f:convertDateTime pattern="yyyy-MM-dd HH:mm:ss"/></h:outputText>
+      </h:column>
+
+      <h:column><f:facet name="header">ID</f:facet>#{o.id}</h:column>
+
+      <h:column><f:facet name="header">Jelo/piće</f:facet>#{o.jelo ? 'Jelo' : 'Piće'}</h:column>
+
+      <h:column><f:facet name="header">Količina</f:facet>#{o.kolicina}</h:column>
+
+      <h:column><f:facet name="header">Cijena (€)</f:facet>#{o.cijena}</h:column>
+    </h:dataTable>
+
+    <h:outputText value="Nema podataka za zadane kriterije." 
+                  rendered="#{empty obracuniBean.listaObracuna}"
+                  style="color:gray"/>
+
+  </ui:define>
+</ui:composition>
